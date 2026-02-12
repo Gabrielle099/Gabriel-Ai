@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fomfa Search - Mesin pencari cerdas berbasis AI dengan analisis multi-sumber untuk jawaban komprehensif">
+    <meta name="keywords" content="search engine, AI search, pencarian cerdas, research tool">
+    <meta name="author" content="Fomfa Search">
+    <title>Fomfa Search - Pencarian Cerdas Multi-Sumber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-deep: #050510;
+            --text-main: #e0e0ff;
+            --text-muted: #8888aa;
+            --accent-primary: #00ffcc;
+            --accent-secondary: #7b61ff;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Galaxy Aurora Background */
+        .galaxy-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            overflow: hidden;
+        }
+
+        .aurora-layer {
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(0, 255, 204, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(123, 97, 255, 0.15) 0%, transparent 50%);
+            animation: auroraFlow 30s ease-in-out infinite alternate;
+            filter: blur(80px);
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, white, transparent),
+                radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 120px 150px, rgba(255,255,255,0.6), transparent);
+            background-size: 200px 200px;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes auroraFlow { 
+            0% { transform: rotate(0deg) scale(1); } 
+            100% { transform: rotate(15deg) scale(1.1); } 
+        }
+        @keyframes twinkle { 
+            0%, 100% { opacity: 0.7; } 
+            50% { opacity: 0.4; } 
+        }
+
+        /* Layout Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header - Compact & Professional */
+        .header-section {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 255, 204, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-accent {
+            color: var(--accent-primary);
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Search Section - Centered Perfectly */
+        .search-section {
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 0;
+        }
+
+        .search-wrapper {
+            width: 100%;
+            max-width: 880px;
+            text-align: center;
+        }
+
+        .search-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff, var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .search-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 28px 90px 28px 36px;
+            background: rgba(15, 15, 40, 0.92);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            color: var(--text-main);
+            font-size: 17px;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 60px rgba(0, 255, 204, 0.35), 0 12px 40px rgba(0, 0, 0, 0.5);
+            background: rgba(20, 20, 50, 0.95);
+        }
+
+        .search-input::placeholder { 
+            color: var(--text-muted); 
+            opacity: 0.75;
+        }
+
+        .btn-search {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 62px; 
+            height: 62px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 24px rgba(0, 255, 204, 0.4);
+        }
+
+        .btn-search:hover { 
+            box-shadow: 0 8px 40px rgba(0, 255, 204, 0.6); 
+            transform: translateY(-50%) scale(1.06); 
+        }
+
+        .btn-search:active {
+            transform: translateY(-50%) scale(0.96);
+        }
+
+        .btn-search:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 40px 0 100px 0;
+        }
+
+        /* Summary Card - Premium Style */
+        .summary-card {
+            background: linear-gradient(135deg, rgba(0, 255, 204, 0.08), rgba(123, 97, 255, 0.08));
+            border: 2px solid rgba(0, 255, 204, 0.25);
+            backdrop-filter: blur(30px);
+            border-radius: 32px;
+            padding: 56px;
+            margin-bottom: 56px;
+            opacity: 0;
+            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            box-shadow: 
+                0 20px 60px rgba(0, 255, 204, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .summary-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 255, 204, 0.3);
+        }
+
+        .summary-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .summary-content {
+            font-size: 16px;
+            line-height: 1.95;
+            color: rgba(224, 224, 255, 0.95);
+            white-space: pre-wrap;
+        }
+
+        /* Sources Divider */
+        .sources-divider {
+            text-align: center;
+            margin: 64px 0 48px 0;
+            position: relative;
+        }
+
+        .sources-divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.3), transparent);
+        }
+
+        .sources-divider-text {
+            background: var(--bg-deep);
+            padding: 0 28px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Sources Grid */
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        /* Source Card */
+        .source-card {
+            background: rgba(20, 20, 45, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .source-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .source-card:hover {
+            border-color: rgba(0, 255, 204, 0.35);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(0, 255, 204, 0.15);
+        }
+
+        .source-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* Source Tags */
+        .source-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 20px;
+        }
+
+        .tag-journal { 
+            background: rgba(59, 130, 246, 0.18); 
+            color: #60a5fa; 
+            border: 1px solid rgba(59, 130, 246, 0.3); 
+        }
+        .tag-wiki { 
+            background: rgba(255, 107, 157, 0.18); 
+            color: #ff6b9d; 
+            border: 1px solid rgba(255, 107, 157, 0.3); 
+        }
+        .tag-news { 
+            background: rgba(251, 191, 36, 0.18); 
+            color: #fbbf24; 
+            border: 1px solid rgba(251, 191, 36, 0.3); 
+        }
+        .tag-scholar { 
+            background: rgba(16, 185, 129, 0.18); 
+            color: #10b981; 
+            border: 1px solid rgba(16, 185, 129, 0.3); 
+        }
+        .tag-web { 
+            background: rgba(139, 92, 246, 0.18); 
+            color: #a78bfa; 
+            border: 1px solid rgba(139, 92, 246, 0.3); 
+        }
+
+        .source-title { 
+            font-family: 'Space Grotesk', sans-serif; 
+            font-size: 18px; 
+            font-weight: 600; 
+            line-height: 1.45; 
+            margin-bottom: 16px; 
+            color: white; 
+            flex-grow: 0;
+        }
+
+        .source-content { 
+            font-size: 14px; 
+            color: var(--text-muted); 
+            line-height: 1.75; 
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 22px;
+            background: rgba(0, 255, 204, 0.06);
+            border: 1px solid rgba(0, 255, 204, 0.18);
+            border-radius: 12px;
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            align-self: flex-start;
+        }
+
+        .source-link:hover { 
+            background: rgba(0, 255, 204, 0.12); 
+            border-color: var(--accent-primary); 
+            transform: translateX(4px);
+        }
+
+        /* Loading Spinner */
+        .loader {
+            width: 22px;
+            height: 22px;
+            border: 2.5px solid rgba(255, 255, 255, 0.12);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+            margin-right: 12px;
+        }
+
+        @keyframes spin { 
+            to { transform: rotate(360deg); } 
+        }
+
+        /* No Sources Message */
+        .no-sources {
+            text-align: center;
+            padding: 80px 24px;
+            color: var(--text-muted);
+        }
+
+        .no-sources-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 24px;
+            opacity: 0.25;
+        }
+
+        .no-sources-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(224, 224, 255, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .no-sources-text {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: rgba(20, 20, 45, 0.97);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 18px 26px;
+            backdrop-filter: blur(30px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 420px;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(450px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 60px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 0 16px;
+            }
+
+            .search-title {
+                font-size: 36px;
+            }
+
+            .search-subtitle {
+                font-size: 14px;
+            }
+
+            .search-input {
+                padding: 24px 80px 24px 28px;
+                font-size: 16px;
+            }
+
+            .btn-search {
+                width: 56px;
+                height: 56px;
+            }
+
+            .summary-card {
+                padding: 36px 28px;
+            }
+
+            .summary-title {
+                font-size: 24px;
+            }
+
+            .summary-content {
+                font-size: 15px;
+            }
+
+            .sources-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .source-card {
+                padding: 28px 24px;
+            }
+
+            .toast {
+                right: 16px;
+                left: 16px;
+                bottom: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-section {
+                min-height: 45vh;
+                padding: 40px 0;
+            }
+
+            .search-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="galaxy-bg">
+        <div class="stars"></div>
+        <div class="aurora-layer"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header-section">
+        <div class="main-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="24" height="24" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="logo-text">
+                        Fomfa<span class="logo-accent">Search</span>
+                    </div>
+                    <div class="tagline">AI-Powered Multi-Source Search Engine</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section" id="searchSection">
+        <div class="main-container">
+            <div class="search-wrapper">
+                <h1 class="search-title">Temukan Jawaban Apapun</h1>
+                <p class="search-subtitle">
+                    Powered by AI dengan analisis mendalam dari berbagai sumber terpercaya. 
+                    Dapatkan ringkasan komprehensif dan referensi lengkap dalam sekali pencarian.
+                </p>
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="queryInput" 
+                        class="search-input" 
+                        placeholder="Ketik pertanyaan atau topik yang ingin Anda cari..." 
+                        aria-label="Pencarian"
+                    >
+                    <button id="searchBtn" class="btn-search" aria-label="Cari">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="main-container">
+            <div id="summarySection"></div>
+            <div id="sourcesSection"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="main-container">
+            <p>&copy; 2024 Fomfa Search. Semua hak dilindungi. | Powered by Advanced AI Technology</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================================================
+        // KONFIGURASI
+        // ==================================================
+        const CONFIG = {
+            GROQ: {
+                url: "https://api.groq.com/openai/v1/chat/completions",
+                key: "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",
+                model: "llama3-70b-8192"
+            }
+        };
+
+        const DOM = {
+            input: document.getElementById('queryInput'),
+            btn: document.getElementById('searchBtn'),
+            searchSection: document.getElementById('searchSection'),
+            resultsSection: document.getElementById('resultsSection'),
+            summary: document.getElementById('summarySection'),
+            sources: document.getElementById('sourcesSection')
+        };
+
+        let isSearching = false;
+
+        // ==================================================
+        // TOAST NOTIFICATION
+        // ==================================================
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            const colors = {
+                info: '#60a5fa',
+                error: '#ff6b6b',
+                success: '#00ffcc',
+                warning: '#fbbf24'
+            };
+            
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <div style="width: 4px; height: 44px; background: ${colors[type]}; border-radius: 2px;"></div>
+                    <div style="color: ${colors[type]}; font-size: 14px; font-weight: 500;">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1) reverse';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // ==================================================
+        // MAIN SEARCH FUNCTION
+        // ==================================================
+        async function performSearch(query) {
+            if (!query || query.trim().length < 2) {
+                showToast('Masukkan minimal 2 karakter untuk pencarian', 'warning');
+                return;
+            }
+
+            if (isSearching) return;
+            
+            isSearching = true;
+            DOM.btn.disabled = true;
+            query = query.trim();
+
+            // Show results section
+            DOM.resultsSection.style.display = 'block';
+
+            // Show loading state
+            DOM.summary.innerHTML = `
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <div class="summary-icon">
+                            <span class="loader" style="margin: 0;"></span>
+                        </div>
+                        <h2 class="summary-title">Menganalisis Pertanyaan...</h2>
+                    </div>
+                    <div class="summary-content" style="color: var(--text-muted);">
+                        AI sedang menganalisis pertanyaan Anda dari berbagai sudut pandang dan mengumpulkan informasi dari sumber-sumber terpercaya untuk memberikan jawaban yang komprehensif dan mendalam.
+                    </div>
+                </div>
+            `;
+            DOM.sources.innerHTML = '';
+
+            // Scroll to results
+            setTimeout(() => {
+                DOM.resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 150);
+
+            try {
+                // Fetch AI Summary with POWERFUL multi-context analysis
+                const aiSummary = await fetchPowerfulAISummary(query);
+                
+                // Display summary
+                if (aiSummary) {
+                    DOM.summary.innerHTML = `
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <div class="summary-icon">
+                                    <svg width="26" height="26" fill="white" viewBox="0 0 24 24">
+                                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                    </svg>
+                                </div>
+                                <h2 class="summary-title">Analisis Komprehensif</h2>
+                            </div>
+                            <div class="summary-content">${escapeHTML(aiSummary)}</div>
+                        </div>
+                    `;
+                } else {
+                    DOM.summary.innerHTML = '';
+                }
+
+                // Show sources divider
+                DOM.sources.innerHTML = `
+                    <div class="sources-divider">
+                        <span class="sources-divider-text">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            SUMBER REFERENSI
+                        </span>
+                    </div>
+                    <div class="sources-grid" id="sourcesGrid"></div>
+                `;
+                
+                const sourcesGrid = document.getElementById('sourcesGrid');
+
+                // Fetch all sources in parallel
+                const sourcePromises = [
+                    fetchWikipedia(query),
+                    fetchWikipediaEn(query),
+                    fetchJournals(query),
+                    fetchArxiv(query),
+                    fetchPubMed(query),
+                    fetchNews(query),
+                    fetchDuckDuckGo(query),
+                    fetchStackExchange(query)
+                ];
+
+                let totalSources = 0;
+                let delay = 0;
+
+                // Process sources as they arrive
+                for (const promise of sourcePromises) {
+                    promise.then(sources => {
+                        if (sources && sources.length > 0) {
+                            sources.forEach(item => {
+                                sourcesGrid.innerHTML += createSourceCard(item, item.type, delay);
+                                delay += 0.04;
+                                totalSources++;
+                            });
+                        }
+                    }).catch(err => {
+                        console.error('Source error:', err);
+                    });
+                }
+
+                // Wait for all sources
+                await Promise.allSettled(sourcePromises);
+
+                // Show message if no sources found
+                if (totalSources === 0) {
+                    sourcesGrid.innerHTML = `
+                        <div class="no-sources">
+                            <svg class="no-sources-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                            </svg>
+                            <div class="no-sources-title">Tidak Ada Sumber Spesifik</div>
+                            <p class="no-sources-text">Tidak ditemukan sumber eksternal untuk pencarian ini, namun AI telah memberikan analisis berdasarkan pengetahuannya.</p>
+                        </div>
+                    `;
+                }
+
+                showToast(`✓ Analisis selesai! ${totalSources} sumber ditemukan`, 'success');
+            } catch (error) {
+                console.error('Search error:', error);
+                showToast('Terjadi kesalahan dalam pencarian', 'error');
+            } finally {
+                isSearching = false;
+                DOM.btn.disabled = false;
+            }
+        }
+
+        // ==================================================
+        // POWERFUL AI SUMMARY - MULTI-CONTEXT ANALYSIS
+        // ==================================================
+        async function fetchPowerfulAISummary(query) {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 35000);
+
+                const response = await fetch(CONFIG.GROQ.url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${CONFIG.GROQ.key}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: CONFIG.GROQ.model,
+                        messages: [
+                            { 
+                                role: "system", 
+                                content: `Anda adalah asisten riset AI yang sangat canggih dan komprehensif. Tugas Anda adalah memberikan analisis mendalam yang mencakup SEMUA konteks dan aspek dari pertanyaan pengguna.
+
+PRINSIP UTAMA:
+1. MULTI-KONTEKS: Jika pertanyaan memiliki lebih dari satu konteks atau interpretasi, bahas SEMUA kemungkinan konteks tersebut
+2. KOMPREHENSIF: Jangan abaikan satupun aspek penting dari pertanyaan
+3. DETAIL: Berikan penjelasan yang mendetail untuk setiap konteks yang dibahas
+4. TERSTRUKTUR: Organisir jawaban dalam paragraf yang logis dan mudah dipahami
+5. OBJEKTIF: Berikan informasi faktual dan akurat
+
+FORMAT JAWABAN:
+- Gunakan Bahasa Indonesia yang jelas dan profesional
+- Tulis dalam 4-6 paragraf yang informatif (bukan poin-poin)
+- Jika ada multiple konteks, pisahkan pembahasan tiap konteks dengan jelas
+- Berikan contoh konkret jika membantu pemahaman
+- Akhiri dengan kesimpulan atau rangkuman singkat
+
+CONTOH:
+Pertanyaan: "Apa itu Python?"
+Jawaban harus mencakup:
+- Python sebagai bahasa pemrograman
+- Python sebagai hewan (ular)
+- Konteks lain yang relevan (jika ada)
+
+Jangan hanya fokus pada satu interpretasi saja!`
+                            },
+                            { 
+                                role: "user", 
+                                content: `Analisis pertanyaan ini secara komprehensif dan lengkap: "${query}"
+
+Pastikan Anda:
+1. Mengidentifikasi SEMUA konteks atau interpretasi yang mungkin dari pertanyaan ini
+2. Membahas SETIAP konteks secara detail dan mendalam
+3. Memberikan informasi yang akurat dan terkini
+4. Menyusun jawaban dalam paragraf yang terstruktur (bukan poin-poin)
+5. Menjawab dengan lengkap tanpa melewatkan aspek penting apapun
+
+Berikan analisis yang benar-benar komprehensif!` 
+                            }
+                        ],
+                        temperature: 0.5,
+                        max_tokens: 2500,
+                        top_p: 0.9
+                    }),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                const content = data.choices?.[0]?.message?.content;
+                
+                return content && content.trim() ? content : null;
+
+            } catch (err) {
+                console.error("AI Error:", err);
+                return null;
+            }
+        }
+
+        // ==================================================
+        // SOURCE FETCHERS
+        // ==================================================
+
+        function fetchWikipedia(query) {
+            return fetchWikiGeneric(query, 'id', 5);
+        }
+
+        function fetchWikipediaEn(query) {
+            return fetchWikiGeneric(query, 'en', 5);
+        }
+
+        function fetchWikiGeneric(query, lang, limit) {
+            return new Promise((resolve) => {
+                const callbackName = `wiki${lang}Callback` + Date.now();
+                const results = [];
+
+                const cleanup = () => {
+                    if (window[callbackName]) delete window[callbackName];
+                    if (script && script.parentNode) script.remove();
+                };
+
+                const timeoutId = setTimeout(() => {
+                    resolve(results);
+                    cleanup();
+                }, 10000);
+
+                window[callbackName] = function(data) {
+                    clearTimeout(timeoutId);
+                    
+                    try {
+                        if (data?.query?.search?.length > 0) {
+                            data.query.search.slice(0, limit).forEach(item => {
+                                const snippet = item.snippet
+                                    .replace(/<[^>]*>/g, '')
+                                    .replace(/&quot;/g, '"');
+                                
+                                results.push({
+                                    title: item.title,
+                                    content: snippet.substring(0, 200) + '...',
+                                    url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(item.title)}`,
+                                    type: 'wiki'
+                                });
+                            });
+                        }
+                    } catch (e) {
+                        console.error("Wiki error:", e);
+                    } finally {
+                        resolve(results);
+                        cleanup();
+                    }
+                };
+
+                const script = document.createElement('script');
+                script.src = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&utf8=1&srlimit=${limit}&callback=${callbackName}`;
+                script.onerror = () => {
+                    clearTimeout(timeoutId);
+                    resolve(results);
+                    cleanup();
+                };
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchJournals(query) {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+                const response = await fetch(
+                    `https://api.crossref.org/works?query=${encodeURIComponent(query)}&rows=5&select=title,author,published,publisher,URL`,
+                    { signal: controller.signal }
+                );
+                
+                clearTimeout(timeoutId);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                const items = data.message?.items || [];
+
+                return items.map(item => {
+                    const authors = item.author?.slice(0, 2).map(a => a.family || a.given).filter(Boolean).join(', ') || "Unknown";
+                    const year = item.published?.['date-parts']?.[0]?.[0] || 'N/A';
+                    
+                    return {
+                        title: item.title?.[0] || "Untitled",
+                        content: `${authors} (${year}) - ${item.publisher || 'Unknown Publisher'}`,
+                        url: item.URL || '#',
+                        type: 'journal'
+                    };
+                });
+            } catch (err) {
+                console.error("Crossref error:", err);
+                return [];
+            }
+        }
+
+        async function fetchArxiv(query) {
+            try {
+                const response = await fetch(`https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(query)}&start=0&max_results=3`);
+                const text = await response.text();
+                
+                const parser = new DOMParser();
+                const xml = parser.parseFromString(text, 'text/xml');
+                const entries = xml.querySelectorAll('entry');
+                
+                const results = [];
+                entries.forEach(entry => {
+                    const title = entry.querySelector('title')?.textContent?.trim();
+                    const summary = entry.querySelector('summary')?.textContent?.trim();
+                    const link = entry.querySelector('id')?.textContent?.trim();
+                    
+                    if (title) {
+                        results.push({
+                            title: title,
+                            content: summary ? summary.substring(0, 200) + '...' : 'No abstract',
+                            url: link || '#',
+                            type: 'scholar'
+                        });
+                    }
+                });
+                
+                return results;
+            } catch (err) {
+                console.error("ArXiv error:", err);
+                return [];
+            }
+        }
+
+        async function fetchPubMed(query) {
+            try {
+                const searchRes = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(query)}&retmax=3&retmode=json`);
+                const searchData = await searchRes.json();
+                const ids = searchData.esearchresult?.idlist || [];
+                
+                if (ids.length === 0) return [];
+                
+                const summaryRes = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`);
+                const summaryData = await summaryRes.json();
+                
+                const results = [];
+                ids.forEach(id => {
+                    const article = summaryData.result?.[id];
+                    if (article) {
+                        results.push({
+                            title: article.title || 'Untitled',
+                            content: `${article.authors?.[0]?.name || 'Unknown'} et al. - ${article.source || 'PubMed'}`,
+                            url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
+                            type: 'scholar'
+                        });
+                    }
+                });
+                
+                return results;
+            } catch (err) {
+                console.error("PubMed error:", err);
+                return [];
+            }
+        }
+
+        function fetchNews(query) {
+            return new Promise((resolve) => {
+                const callbackName = 'newsCallback' + Date.now();
+                const results = [];
+
+                const cleanup = () => {
+                    if (window[callbackName]) delete window[callbackName];
+                    if (script && script.parentNode) script.remove();
+                };
+
+                const timeoutId = setTimeout(() => {
+                    resolve(results);
+                    cleanup();
+                }, 10000);
+
+                window[callbackName] = function(data) {
+                    clearTimeout(timeoutId);
+                    
+                    try {
+                        if (data?.query?.search?.length > 0) {
+                            data.query.search.slice(0, 3).forEach(item => {
+                                results.push({
+                                    title: item.title,
+                                    content: item.snippet.replace(/<[^>]*>/g, '').substring(0, 150) + '...',
+                                    url: `https://en.wikinews.org/wiki/${encodeURIComponent(item.title)}`,
+                                    type: 'news'
+                                });
+                            });
+                        }
+                    } catch (e) {
+                        console.error("News error:", e);
+                    } finally {
+                        resolve(results);
+                        cleanup();
+                    }
+                };
+
+                const script = document.createElement('script');
+                script.src = `https://en.wikinews.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&utf8=1&srlimit=3&callback=${callbackName}`;
+                script.onerror = () => {
+                    clearTimeout(timeoutId);
+                    resolve(results);
+                    cleanup();
+                };
+                document.body.appendChild(script);
+            });
+        }
+
+        function fetchDuckDuckGo(query) {
+            return new Promise((resolve) => {
+                const callbackName = 'ddgCallback' + Date.now();
+                
+                const cleanup = () => {
+                    if (window[callbackName]) delete window[callbackName];
+                    if (script && script.parentNode) script.remove();
+                };
+
+                const timeoutId = setTimeout(() => {
+                    resolve([]);
+                    cleanup();
+                }, 8000);
+
+                window[callbackName] = function(data) {
+                    clearTimeout(timeoutId);
+                    const results = [];
+                    
+                    try {
+                        if (data.RelatedTopics && data.RelatedTopics.length > 0) {
+                            data.RelatedTopics.slice(0, 3).forEach(topic => {
+                                if (topic.Text && topic.FirstURL) {
+                                    results.push({
+                                        title: topic.Text.split(' - ')[0],
+                                        content: topic.Text.substring(0, 200) + '...',
+                                        url: topic.FirstURL,
+                                        type: 'web'
+                                    });
+                                }
+                            });
+                        }
+                    } catch (e) {
+                        console.error("DDG error:", e);
+                    } finally {
+                        resolve(results);
+                        cleanup();
+                    }
+                };
+
+                const script = document.createElement('script');
+                script.src = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&callback=${callbackName}`;
+                script.onerror = () => {
+                    clearTimeout(timeoutId);
+                    resolve([]);
+                    cleanup();
+                };
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchStackExchange(query) {
+            try {
+                const response = await fetch(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(query)}&site=stackoverflow&filter=!9_bDDxJY5`);
+                const data = await response.json();
+                
+                const results = [];
+                if (data.items && data.items.length > 0) {
+                    data.items.slice(0, 3).forEach(item => {
+                        results.push({
+                            title: item.title,
+                            content: `Score: ${item.score} | Answers: ${item.answer_count} | ${item.tags?.slice(0, 3).join(', ') || ''}`,
+                            url: item.link,
+                            type: 'web'
+                        });
+                    });
+                }
+                
+                return results;
+            } catch (err) {
+                console.error("StackExchange error:", err);
+                return [];
+            }
+        }
+
+        // ==================================================
+        // CREATE SOURCE CARD
+        // ==================================================
+        function createSourceCard(item, type, delay) {
+            const typeConfig = {
+                wiki: {
+                    icon: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>',
+                    label: 'Wikipedia',
+                    class: 'tag-wiki'
+                },
+                journal: {
+                    icon: '<path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/>',
+                    label: 'Jurnal',
+                    class: 'tag-journal'
+                },
+                scholar: {
+                    icon: '<path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>',
+                    label: 'Akademik',
+                    class: 'tag-scholar'
+                },
+                news: {
+                    icon: '<path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/>',
+                    label: 'Berita',
+                    class: 'tag-news'
+                },
+                web: {
+                    icon: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>',
+                    label: 'Web',
+                    class: 'tag-web'
+                }
+            };
+
+            const config = typeConfig[type] || typeConfig.web;
+
+            return `
+                <div class="source-card" style="animation-delay: ${delay}s;">
+                    <span class="source-tag ${config.class}">
+                        <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+                            ${config.icon}
+                        </svg>
+                        ${config.label}
+                    </span>
+                    <h3 class="source-title">${escapeHTML(item.title)}</h3>
+                    <div class="source-content">${escapeHTML(item.content)}</div>
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="source-link">
+                        Baca Lengkap
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6m4-3h6v6m-11 5L21 3"/>
+                        </svg>
+                    </a>
+                </div>
+            `;
+        }
+
+        // ==================================================
+        // UTILITIES
+        // ==================================================
+        function escapeHTML(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = String(str);
+            return div.innerHTML;
+        }
+
+        // ==================================================
+        // EVENT LISTENERS
+        // ==================================================
+        DOM.btn.addEventListener('click', () => {
+            performSearch(DOM.input.value);
+        });
+
+        DOM.input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !isSearching) {
+                performSearch(DOM.input.value);
+            }
+        });
+
+        DOM.input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && isSearching) {
+                e.preventDefault();
+            }
+        });
+
+        window.addEventListener('load', () => {
+            DOM.input.focus();
+        });
+
+    </script>
+</body>
+</html>
